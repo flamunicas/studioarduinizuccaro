@@ -294,7 +294,6 @@ export function App() {
                 </div>
                 <figcaption className="gallery-card__caption">
                   <span>Sala d’attesa luminosa</span>
-                  <span className="gallery-card__source">Google Maps</span>
                 </figcaption>
               </figure>
 
@@ -310,7 +309,6 @@ export function App() {
                 </div>
                 <figcaption className="gallery-card__caption">
                   <span>Studio consulenze</span>
-                  <span className="gallery-card__source">Google Maps</span>
                 </figcaption>
               </figure>
 
@@ -326,7 +324,6 @@ export function App() {
                 </div>
                 <figcaption className="gallery-card__caption">
                   <span>Sala corsi &amp; formazione clinica</span>
-                  <span className="gallery-card__source">Facebook</span>
                 </figcaption>
               </figure>
             </div>
@@ -420,7 +417,6 @@ export function App() {
                 </div>
                 <figcaption className="team-portrait-card__caption">
                   <span>Dott.ssa Daiana Zuccaro &amp; Dr. Luca Arduini</span>
-                  <span className="gallery-card__source">Google Maps</span>
                 </figcaption>
               </figure>
             </div>

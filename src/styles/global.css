@@ -716,14 +716,6 @@ button {
   border-top: 1px solid var(--color-border-subtle);
 }
 
-.gallery-card__source {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-muted);
-}
-
 .about-copy {
   display: flex;
   flex-direction: column;
