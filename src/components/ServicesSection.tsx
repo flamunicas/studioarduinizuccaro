@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { ArrowUpRight, CalendarCheck2 } from 'lucide-react';
 import { CLINIC_INFO, SERVICE_CATEGORIES, SERVICES } from '../data/clinicData';
 
 type CategoryId = (typeof SERVICE_CATEGORIES)[number]['id'];
@@ -10,31 +9,30 @@ export function ServicesSection() {
   const visibleServices = SERVICES.filter((service) => service.category === activeCategory);
 
   return (
-    <section id="trattamenti" className="section section--subtle" aria-labelledby="trattamenti-title">
+    <section id="trattamenti" className="section" aria-labelledby="trattamenti-title">
       <div className="container">
         <div className="section-header section-header--split">
           <div>
-            <span className="eyebrow">Aree Cliniche &amp; Prestazioni</span>
+            <span className="kicker">Terapie e Prestazioni</span>
             <h2 id="trattamenti-title" className="heading-section">
-              Percorsi su misura per salute orale, postura ed estetica del volto
+              Aree cliniche e listino orientativo
             </h2>
             <p className="lead">
-              Dalla prevenzione quotidiana all’implantologia avanzata a carico immediato, fino alla
-              medicina estetica: tutte le prestazioni prenotabili direttamente su MioDottore.
+              Dalla prevenzione quotidiana all’implantologia a carico immediato, fino alla
+              gnatologia posturale e alla medicina estetica del volto.
             </p>
           </div>
           <a
             href={CLINIC_INFO.miodottoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn btn--ink"
+            className="text-cta"
           >
-            <CalendarCheck2 size={16} aria-hidden="true" />
-            Listino completo su MioDottore
+            Tutte le prestazioni su MioDottore ↗
           </a>
         </div>
 
-        <div className="tabs-bar" role="tablist" aria-label="Categorie di trattamenti">
+        <div className="tabs-nav" role="tablist" aria-label="Categorie di trattamenti">
           {SERVICE_CATEGORIES.map((category) => {
             const isSelected = category.id === activeCategory;
             return (
@@ -45,7 +43,7 @@ export function ServicesSection() {
                 id={`tab-${category.id}`}
                 aria-selected={isSelected}
                 aria-controls={`panel-${category.id}`}
-                className="tab-btn"
+                className="tab-item"
                 onClick={() => setActiveCategory(category.id)}
               >
                 {category.label}
@@ -58,43 +56,42 @@ export function ServicesSection() {
           id={`panel-${activeCategory}`}
           role="tabpanel"
           aria-labelledby={`tab-${activeCategory}`}
-          className="services-grid"
+          className="services-directory"
         >
           {visibleServices.map((service) => (
-            <article key={service.name} className="service-card">
-              <div className="service-card__top">
-                <span className="service-card__kicker">{service.tag}</span>
-                <h3 className="service-card__title">{service.name}</h3>
-                <p className="service-card__desc">{service.description}</p>
+            <article key={service.name} className="service-row">
+              <div className="service-row__head">
+                <h3 className="service-row__title">{service.name}</h3>
+                <span className="service-row__price">{service.price}</span>
               </div>
-              <div className="service-card__footer">
-                <span className="service-card__price">{service.price}</span>
+              <p className="service-row__desc">{service.description}</p>
+              <div className="service-row__meta">
+                <span className="service-row__tag">{service.tag}</span>
                 <a
                   href={CLINIC_INFO.miodottoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="service-card__link"
+                  className="service-row__book"
                 >
-                  Prenota
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  Prenota ↗
                 </a>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="pricing-footnote">
+        <div className="pricing-note">
           <span>
-            Le tariffe indicate sono orientative come pubblicate sul profilo ufficiale MioDottore
-            dello studio e vengono sempre confermate in sede di visita diagnostica.
+            Tariffe indicative tratte dal profilo MioDottore della clinica e sempre confermate con
+            preventivo trasparente in sede di visita diagnostica.
           </span>
           <a
             href={CLINIC_INFO.miodottoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            style={{ fontWeight: 600, color: 'var(--color-primary-accessible)' }}
+            className="service-row__book"
           >
-            Verifica disponibilità su MioDottore →
+            Verifica disponibilità online ↗
           </a>
         </div>
       </div>

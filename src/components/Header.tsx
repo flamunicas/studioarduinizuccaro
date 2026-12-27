@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Calendar, MapPin, Menu, Phone, Star, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { CLINIC_INFO } from '../data/clinicData';
 import type { ClinicLiveStatus } from '../utils/openingStatus';
 import { BrandMark } from './BrandMark';
@@ -11,11 +11,11 @@ interface HeaderProps {
 
 const NAV_ITEMS = [
   { href: '#studio', label: 'Lo Studio' },
-  { href: '#trattamenti', label: 'Trattamenti' },
+  { href: '#trattamenti', label: 'Terapie' },
   { href: '#tecnologie', label: 'Tecnologie' },
-  { href: '#team', label: 'Il Team' },
+  { href: '#team', label: 'Équipe' },
   { href: '#recensioni', label: 'Recensioni' },
-  { href: '#contatti', label: 'Contatti & Orari' },
+  { href: '#contatti', label: 'Contatti' },
 ];
 
 export function Header({ liveStatus, onOpenBooking }: HeaderProps) {
@@ -23,50 +23,32 @@ export function Header({ liveStatus, onOpenBooking }: HeaderProps) {
 
   return (
     <>
-      <div className="top-bar">
-        <div className="container top-bar__inner">
-          <div className="top-bar__group">
+      <div className="top-strip">
+        <div className="container top-strip__inner">
+          <div className="top-strip__group">
             <a
               href={CLINIC_INFO.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="top-bar__item"
+              className="top-strip__item"
             >
-              <MapPin size={14} aria-hidden="true" />
-              <span>
-                {CLINIC_INFO.address}, {CLINIC_INFO.cityZip}
-              </span>
+              {CLINIC_INFO.address} · {CLINIC_INFO.cityZip}
             </a>
-            <span className="top-bar__item">
+            <span className="top-strip__item">
               <span
-                className="status-dot"
-                style={{
-                  color: liveStatus.isOpen ? '#4ade80' : '#94a3b8',
-                }}
+                className={`live-dot ${liveStatus.isOpen ? 'live-dot--open' : 'live-dot--closed'}`}
                 aria-hidden="true"
               />
-              <span>
-                {liveStatus.label} · {liveStatus.detail}
-              </span>
+              {liveStatus.label} · {liveStatus.detail}
             </span>
           </div>
 
-          <div className="top-bar__group">
-            <a href={CLINIC_INFO.phoneHref} className="top-bar__item">
-              <Phone size={14} aria-hidden="true" />
-              <span>{CLINIC_INFO.phoneDisplay}</span>
+          <div className="top-strip__group">
+            <a href={CLINIC_INFO.phoneHref} className="top-strip__item">
+              Tel. {CLINIC_INFO.phoneDisplay}
             </a>
-            <a
-              href={CLINIC_INFO.miodottoreUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="top-bar__item"
-            >
-              <Star size={14} fill="#fbbf24" color="#fbbf24" aria-hidden="true" />
-              <span>
-                {CLINIC_INFO.miodottoreRating}/5 su MioDottore ({CLINIC_INFO.miodottoreReviews}{' '}
-                recensioni)
-              </span>
+            <a href={CLINIC_INFO.mobileHref} className="top-strip__item">
+              Cell. {CLINIC_INFO.mobileDisplay}
             </a>
           </div>
         </div>
@@ -77,8 +59,8 @@ export function Header({ liveStatus, onOpenBooking }: HeaderProps) {
           <a href="#top" className="brand" aria-label="Clinica Odontoiatrica Arduini Zuccaro — Home">
             <BrandMark />
             <span className="brand__text">
-              <span className="brand__kicker">Studio Associato · Frosinone</span>
-              <span className="brand__name">Arduini &amp; Zuccaro</span>
+              <span className="brand__name">Arduini Zuccaro</span>
+              <span className="brand__sub">Clinica Odontoiatrica</span>
             </span>
           </a>
 
@@ -93,13 +75,8 @@ export function Header({ liveStatus, onOpenBooking }: HeaderProps) {
           </nav>
 
           <div className="header-actions">
-            <a href={CLINIC_INFO.phoneHref} className="btn btn--secondary btn--sm">
-              <Phone size={14} aria-hidden="true" />
-              <span>{CLINIC_INFO.phoneDisplay}</span>
-            </a>
             <button type="button" className="btn btn--primary btn--sm" onClick={onOpenBooking}>
-              <Calendar size={15} aria-hidden="true" />
-              <span>Prenota Visita</span>
+              Prenota una visita
             </button>
             <button
               type="button"
@@ -109,7 +86,7 @@ export function Header({ liveStatus, onOpenBooking }: HeaderProps) {
               aria-label={mobileMenuOpen ? 'Chiudi menu' : 'Apri menu'}
               onClick={() => setMobileMenuOpen((prev) => !prev)}
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
         </div>
@@ -133,11 +110,9 @@ export function Header({ liveStatus, onOpenBooking }: HeaderProps) {
               rel="noopener noreferrer"
               className="btn btn--primary"
             >
-              <Calendar size={16} aria-hidden="true" />
-              Prenota online su MioDottore
+              Prenota su MioDottore
             </a>
-            <a href={CLINIC_INFO.phoneHref} className="btn btn--secondary">
-              <Phone size={16} aria-hidden="true" />
+            <a href={CLINIC_INFO.phoneHref} className="btn btn--outline">
               Chiama {CLINIC_INFO.phoneDisplay}
             </a>
           </div>

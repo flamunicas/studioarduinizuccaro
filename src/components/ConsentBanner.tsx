@@ -1,4 +1,4 @@
-import { ShieldCheck, X } from 'lucide-react';
+import { X } from 'lucide-react';
 
 interface ConsentBannerProps {
   visible: boolean;
@@ -27,10 +27,7 @@ export function ConsentBanner({
     >
       <div className="consent-banner__card">
         <div className="consent-banner__header">
-          <div className="consent-banner__title-wrap">
-            <ShieldCheck size={18} color="var(--color-primary-accessible)" aria-hidden="true" />
-            <h2 className="consent-banner__title">La tua privacy su questo sito</h2>
-          </div>
+          <h2 className="consent-banner__title">Informativa sulla privacy e cookie</h2>
           <button
             type="button"
             className="consent-banner__close"
@@ -38,7 +35,7 @@ export function ConsentBanner({
             aria-label="Chiudi banner e mantieni solo gli strumenti tecnici necessari"
             title="Chiudi senza prestare consenso facoltativo"
           >
-            <X size={17} />
+            <X size={16} />
           </button>
         </div>
 
@@ -46,9 +43,9 @@ export function ConsentBanner({
           Questo sito utilizza esclusivamente strumenti tecnici necessari al salvataggio delle tue
           scelte e <strong>non usa cookie di profilazione, pubblicità o analytics</strong> (anche i
           font sono ospitati localmente). Solo con il tuo consenso facoltativo viene caricata la
-          mappa interattiva di <strong>Google Maps</strong> nella sezione Contatti. Chiudendo
-          questo banner con la <strong>×</strong> o cliccando <em>“Solo necessari”</em> continuerai
-          senza servizi di terze parti. Consulta la{' '}
+          mappa interattiva di <strong>Google Maps</strong> nella sezione Contatti. Chiudendo con la{' '}
+          <strong>×</strong> o selezionando <em>“Solo necessari”</em> continuerai senza servizi di
+          terze parti. Consulta la{' '}
           <button type="button" className="link-btn" onClick={onOpenPrivacy}>
             Privacy Policy
           </button>{' '}
@@ -60,13 +57,13 @@ export function ConsentBanner({
         </p>
 
         <div className="consent-banner__actions">
-          <button type="button" className="btn btn--secondary btn--sm" onClick={onRejectOptional}>
+          <button type="button" className="btn btn--outline btn--sm" onClick={onRejectOptional}>
             Solo necessari
           </button>
-          <button type="button" className="btn btn--secondary btn--sm" onClick={onOpenPreferences}>
+          <button type="button" className="btn btn--outline btn--sm" onClick={onOpenPreferences}>
             Personalizza
           </button>
-          <button type="button" className="btn btn--ink btn--sm" onClick={onAcceptAll}>
+          <button type="button" className="btn btn--primary btn--sm" onClick={onAcceptAll}>
             Accetta Google Maps
           </button>
         </div>

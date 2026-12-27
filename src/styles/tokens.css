@@ -1,64 +1,54 @@
 /* ==========================================================================
-   Awesome Design Skills — "Refined" Design System Tokens
-   Adapted for Clinica Odontoiatrica Arduini Zuccaro (WCAG 2.2 AA Compliant)
+   Clinica Odontoiatrica Arduini Zuccaro — Architectural Clinical Design Tokens
+   Grounded in real-world prestigious dental clinic benchmarks:
+   Apa Aesthetic · Clinica Merli · Studio Dentistico Cozzolino · Swiss Smile
    ========================================================================== */
 
 :root {
-  /* Foundation Palette (Refined DESIGN.md) */
-  --color-primary: #3b82f6;
-  --color-primary-accessible: #1d4ed8; /* >= 6.7:1 contrast on #FFFFFF for WCAG 2.2 AA */
-  --color-primary-hover: #1e40af;
-  --color-primary-subtle: #eff6ff;
+  /* Surfaces (88%+ pure white & warm gallery alabaster) */
+  --bg-white: #ffffff;
+  --bg-stone: #f6f5f2;
+  --bg-stone-deep: #eeece6;
+  --bg-charcoal: #181a1c;
+  --bg-charcoal-soft: #222528;
 
-  /* Clinic Brand Ink (echoing A&Z navy monogram + refined charcoal text) */
-  --color-ink: #0f1e3a;
-  --color-ink-soft: #1e3358;
-  --color-accent-teal: #0e7490;
-  --color-accent-teal-subtle: #ecfeff;
+  /* Ink & Hierarchy */
+  --ink: #1a1c1e;
+  --ink-secondary: #464a4f;
+  --ink-muted: #6c7075; /* >= 4.9:1 on white, >= 4.5:1 on #f6f5f2 */
+  --ink-on-dark: #f4f3ef;
+  --ink-on-dark-muted: #b3b6bc;
 
-  /* Semantic Palette */
-  --color-secondary: #8b5cf6;
-  --color-success: #16a34a;
-  --color-success-accessible: #15803d;
-  --color-success-subtle: #f0fdf4;
-  --color-warning: #d97706;
-  --color-warning-subtle: #fffbeb;
-  --color-danger: #dc2626;
-  --color-danger-subtle: #fef2f2;
+  /* Single Restrained Brand Accent (from official A&Z clinic logo) */
+  --brand: #1a4b63;        /* 9.3:1 contrast on white */
+  --brand-hover: #123648;
+  --brand-soft: #eef4f7;
+  --brand-on-dark: #7db4ce;
 
-  /* Neutrals & Surfaces */
-  --color-surface: #ffffff;
-  --color-surface-subtle: #f8fafc;
-  --color-surface-warm: #f7f6f3;
-  --color-surface-muted: #f1f5f9;
-  --color-neutral: #ffffff;
+  /* Architectural Hairlines */
+  --hairline: #e2e0da;
+  --hairline-strong: #c8c5bc;
+  --hairline-dark: rgba(255, 255, 255, 0.14);
 
-  --color-text: #111827;
-  --color-text-secondary: #374151;
-  --color-text-muted: #4b5563; /* 7.5:1 on white */
-  --color-text-on-dark: #f8fafc;
-  --color-text-on-dark-muted: #cbd5e1;
+  /* Semantic Indicators (subtle, clinical) */
+  --status-open: #1e6b43;
+  --status-closed: #6c7075;
+  --star-gold: #b88a2e;
 
-  --color-border: #e5e7eb;
-  --color-border-strong: #cbd5e1;
-  --color-border-subtle: #f1f5f9;
+  /* Typography — Zero Monospace, Zero Serif Clichés */
+  --font-display: 'Jost', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Typography — Refined Foundations */
-  --font-display: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  /* Scale */
+  --text-xs: 0.75rem;      /* 12px uppercase quiet labels */
+  --text-sm: 0.875rem;     /* 14px */
+  --text-base: 1.03125rem; /* 16.5px comfortable clinical reading */
+  --text-lg: 1.1875rem;    /* 19px */
+  --text-xl: 1.5rem;       /* 24px */
+  --text-section: clamp(1.85rem, 3vw, 2.55rem);
+  --text-hero: clamp(2.2rem, 4vw, 3.35rem);
 
-  /* Type Scale (12 / 14 / 16 / 20 / 24 / 32 + editorial display) */
-  --text-xs: 0.75rem;     /* 12px - label-caps */
-  --text-sm: 0.875rem;    /* 14px */
-  --text-base: 1rem;      /* 16px - body-md */
-  --text-lg: 1.25rem;     /* 20px */
-  --text-xl: 1.5rem;      /* 24px */
-  --text-2xl: 2rem;       /* 32px - h1 base */
-  --text-3xl: clamp(2rem, 3.2vw, 2.75rem);
-  --text-hero: clamp(2.35rem, 4.4vw, 3.65rem);
-
-  /* Spacing Scale (4 / 8 / 12 / 16 / 24 / 32 + layout multiples) */
+  /* Spacing Rhythm */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
@@ -67,26 +57,22 @@
   --space-8: 32px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-24: 96px;
+  --space-20: 80px;
+  --space-24: 104px;
 
-  /* Radii (Refined: sm 4px, md 8px) */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
-  --radius-full: 9999px;
+  /* Sharp Architectural Corners */
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 3px;
 
-  /* Subtle Architectural Elevation */
-  --shadow-xs: 0 1px 2px rgba(15, 30, 58, 0.05);
-  --shadow-sm: 0 2px 8px rgba(15, 30, 58, 0.06);
-  --shadow-md: 0 8px 24px rgba(15, 30, 58, 0.08);
-  --shadow-lg: 0 20px 44px rgba(15, 30, 58, 0.14);
+  /* Restrained Elevation (modals & cookie bar only) */
+  --shadow-modal: 0 24px 60px rgba(24, 26, 28, 0.18);
 
   /* Motion */
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-base: 240ms;
+  --ease: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --dur: 180ms;
 
   /* Layout */
-  --container-max: 1200px;
-  --header-height: 76px;
+  --container-max: 1220px;
+  --header-height: 78px;
 }

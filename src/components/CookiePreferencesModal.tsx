@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { ShieldCheck, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { formatConsentDate, type GdprConsentRecord } from '../utils/consent';
 
 interface CookiePreferencesModalProps {
@@ -55,20 +55,11 @@ export function CookiePreferencesModal({
       >
         <div className="modal-header">
           <div>
-            <span className="eyebrow" style={{ marginBottom: 8 }}>
-              Centro Preferenze · GDPR
+            <span className="kicker" style={{ marginBottom: 6 }}>
+              Preferenze Privacy · GDPR
             </span>
-            <h2
-              id="cookie-prefs-title"
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.55rem',
-                margin: 0,
-                color: 'var(--color-ink)',
-                lineHeight: 1.2,
-              }}
-            >
-              Gestione preferenze cookie e terze parti
+            <h2 id="cookie-prefs-title" className="modal-title">
+              Gestione cookie e contenuti esterni
             </h2>
           </div>
           <button
@@ -78,13 +69,13 @@ export function CookiePreferencesModal({
             onClick={onClose}
             aria-label="Chiudi preferenze cookie"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
 
-        <p style={{ margin: '0 0 18px', fontSize: '0.88rem', color: 'var(--color-text-muted)' }}>
+        <p style={{ margin: '0 0 18px', fontSize: '0.9rem', color: 'var(--ink-secondary)' }}>
           Puoi modificare o revocare il tuo consenso in qualsiasi momento. La scelta viene conservata
-          localmente per 6 mesi (Linee Guida Garante Privacy 10/06/2021). Maggiori dettagli nella{' '}
+          localmente per 6 mesi (Linee Guida Garante Privacy 10/06/2021). Consulta la{' '}
           <button type="button" className="link-btn" onClick={onOpenCookiePolicy}>
             Cookie Policy
           </button>
@@ -93,11 +84,8 @@ export function CookiePreferencesModal({
 
         {consent && (
           <div className="consent-status-bar">
-            <ShieldCheck size={15} aria-hidden="true" />
-            <span>
-              Preferenza salvata il {formatConsentDate(consent.updatedAt)} · Google Maps:{' '}
-              <strong>{consent.maps ? 'Attivo' : 'Disattivato'}</strong>
-            </span>
+            Preferenza salvata il {formatConsentDate(consent.updatedAt)} · Google Maps:{' '}
+            <strong>{consent.maps ? 'Attivo' : 'Disattivato'}</strong>
           </div>
         )}
 
@@ -106,7 +94,7 @@ export function CookiePreferencesModal({
             <div className="pref-item__head">
               <div>
                 <h3 className="pref-item__title">Strumenti tecnici strettamente necessari</h3>
-                <span className="pref-item__badge pref-item__badge--locked">Sempre attivi</span>
+                <span className="pref-item__state">Sempre attivi</span>
               </div>
               <input
                 type="checkbox"
@@ -117,9 +105,9 @@ export function CookiePreferencesModal({
               />
             </div>
             <p className="pref-item__desc">
-              Utilizziamo esclusivamente una voce tecnica in <code>localStorage</code> (
-              <code>az_gdpr_consent_v1</code>) per ricordare le tue preferenze privacy per 6 mesi.
-              Nessun cookie di profilazione, analytics o marketing è presente su questo sito.
+              Utilizziamo esclusivamente una voce tecnica in localStorage (az_gdpr_consent_v1) per
+              ricordare la tua scelta privacy per 6 mesi. Nessun cookie di profilazione, analytics o
+              marketing è presente su questo sito.
             </p>
           </div>
 
@@ -129,7 +117,7 @@ export function CookiePreferencesModal({
                 <label htmlFor="toggle-maps-consent" className="pref-item__title">
                   Contenuti di terze parti — Google Maps
                 </label>
-                <span className="pref-item__badge">Facoltativo</span>
+                <span className="pref-item__state">Facoltativo</span>
               </div>
               <input
                 id="toggle-maps-consent"
@@ -151,7 +139,7 @@ export function CookiePreferencesModal({
         <div className="pref-actions">
           <button
             type="button"
-            className="btn btn--secondary btn--sm"
+            className="btn btn--outline btn--sm"
             onClick={() => onSave(false)}
           >
             Solo necessari
@@ -165,7 +153,7 @@ export function CookiePreferencesModal({
           </button>
           <button
             type="button"
-            className="btn btn--ink btn--sm"
+            className="btn btn--dark btn--sm"
             onClick={() => onSave(true)}
           >
             Accetta tutti

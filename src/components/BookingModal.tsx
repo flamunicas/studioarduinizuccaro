@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { CalendarCheck2, ExternalLink, Phone, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import { CLINIC_INFO, DOCTORS } from '../data/clinicData';
 
 interface BookingModalProps {
@@ -15,9 +15,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
     closeBtnRef.current?.focus();
 
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        onClose();
-      }
+      if (event.key === 'Escape') onClose();
     };
 
     document.body.style.overflow = 'hidden';
@@ -35,9 +33,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
       className="modal-backdrop"
       role="presentation"
       onClick={(event) => {
-        if (event.target === event.currentTarget) {
-          onClose();
-        }
+        if (event.target === event.currentTarget) onClose();
       }}
     >
       <div
@@ -49,19 +45,10 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
       >
         <div className="modal-header">
           <div>
-            <span className="eyebrow" style={{ marginBottom: 8 }}>
+            <span className="kicker" style={{ marginBottom: 6 }}>
               Prenotazione Online · MioDottore
             </span>
-            <h2
-              id="booking-modal-title"
-              style={{
-                fontFamily: 'var(--font-display)',
-                fontSize: '1.6rem',
-                margin: 0,
-                color: 'var(--color-ink)',
-                lineHeight: 1.2,
-              }}
-            >
+            <h2 id="booking-modal-title" className="modal-title">
               Scegli come prenotare la tua visita
             </h2>
           </div>
@@ -72,29 +59,25 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
             onClick={onClose}
             aria-label="Chiudi finestra prenotazione"
           >
-            <X size={18} />
+            <X size={17} />
           </button>
         </div>
 
         <p
           id="booking-modal-desc"
-          style={{
-            margin: '0 0 20px',
-            fontSize: '0.9rem',
-            color: 'var(--color-text-muted)',
-          }}
+          style={{ margin: '0 0 20px', fontSize: '0.92rem', color: 'var(--ink-secondary)' }}
         >
           Verrai reindirizzato alla pagina ufficiale verificata su <strong>MioDottore.it</strong>{' '}
-          (piattaforma esterna con propria informativa privacy) per scegliere la prestazione e la
-          fascia oraria disponibile. Questo sito non raccoglie né memorizza tuoi dati sanitari.
+          (piattaforma esterna con propria informativa privacy) per selezionare la prestazione e
+          l’orario disponibile. Questo sito non raccoglie né memorizza tuoi dati sanitari.
         </p>
 
-        <div className="booking-options">
+        <div className="booking-list">
           <a
             href={CLINIC_INFO.miodottoreUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="booking-option booking-option--featured"
+            className="booking-option"
           >
             <div>
               <div className="booking-option__title">
@@ -104,7 +87,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                 Prima visita, igiene, implantologia, ortodonzia, gnatologia e medicina estetica
               </div>
             </div>
-            <ExternalLink size={18} color="var(--color-primary-accessible)" aria-hidden="true" />
+            <span className="booking-option__arrow">Prenota ↗</span>
           </a>
 
           {DOCTORS.map((doctor) => (
@@ -121,16 +104,14 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
                   {doctor.role} · {doctor.rating}/5 ({doctor.reviewCount} recensioni)
                 </div>
               </div>
-              <CalendarCheck2 size={18} color="var(--color-ink)" aria-hidden="true" />
+              <span className="booking-option__arrow">Profilo ↗</span>
             </a>
           ))}
         </div>
 
         <div
           style={{
-            marginTop: 24,
-            paddingTop: 18,
-            borderTop: '1px solid var(--color-border)',
+            marginTop: 22,
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
@@ -138,16 +119,14 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
             flexWrap: 'wrap',
           }}
         >
-          <span style={{ fontSize: '0.82rem', color: 'var(--color-text-muted)' }}>
-            Preferisci prenotare telefonicamente con la segreteria?
+          <span style={{ fontSize: '0.84rem', color: 'var(--ink-muted)' }}>
+            Preferisci prenotare con la segreteria?
           </span>
-          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-            <a href={CLINIC_INFO.phoneHref} className="btn btn--secondary btn--sm">
-              <Phone size={14} aria-hidden="true" />
+          <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+            <a href={CLINIC_INFO.phoneHref} className="btn btn--outline btn--sm">
               {CLINIC_INFO.phoneDisplay}
             </a>
-            <a href={CLINIC_INFO.mobileHref} className="btn btn--secondary btn--sm">
-              <Phone size={14} aria-hidden="true" />
+            <a href={CLINIC_INFO.mobileHref} className="btn btn--outline btn--sm">
               {CLINIC_INFO.mobileDisplay}
             </a>
           </div>

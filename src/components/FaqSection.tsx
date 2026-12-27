@@ -1,22 +1,31 @@
 import { useState } from 'react';
-import { ChevronDown } from 'lucide-react';
-import { FAQS } from '../data/clinicData';
+import { CLINIC_INFO, FAQS } from '../data/clinicData';
 
 export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
     <section id="faq" className="section" aria-labelledby="faq-title">
-      <div className="container">
-        <div className="section-header">
-          <span className="eyebrow">Informazioni Utili</span>
+      <div className="container faq-split">
+        <div className="faq-intro">
+          <span className="kicker">Informazioni per i Pazienti</span>
           <h2 id="faq-title" className="heading-section">
-            Domande frequenti prima della prima visita
+            Domande frequenti
           </h2>
           <p className="lead">
-            Chiarezza su prenotazioni, gestione della paura del dentista, accesso alla clinica e
-            modalità di pagamento.
+            Indicazioni pratiche su prenotazioni, sedazione cosciente, accoglienza dei bambini,
+            accessibilità della struttura e modalità di pagamento.
           </p>
+          <div style={{ marginTop: 28 }}>
+            <a
+              href={CLINIC_INFO.miodottoreUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-cta"
+            >
+              Prenota o scrivi su MioDottore ↗
+            </a>
+          </div>
         </div>
 
         <div className="faq-list">
@@ -33,7 +42,9 @@ export function FaqSection() {
                   onClick={() => setOpenIndex(isOpen ? null : idx)}
                 >
                   <span>{item.question}</span>
-                  <ChevronDown size={18} aria-hidden="true" />
+                  <span className="faq-symbol" aria-hidden="true">
+                    {isOpen ? '−' : '+'}
+                  </span>
                 </button>
                 {isOpen && (
                   <div

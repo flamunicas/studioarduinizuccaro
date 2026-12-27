@@ -1,23 +1,5 @@
 import { useMemo, useState } from 'react';
 import {
-  Accessibility,
-  ArrowUpRight,
-  Building2,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  CreditCard,
-  ExternalLink,
-  HeartHandshake,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-  Smartphone,
-  Sparkles,
-  Star,
-} from 'lucide-react';
-import {
   CLINIC_INFO,
   DOCTORS,
   OPENING_HOURS,
@@ -29,7 +11,6 @@ import { Header } from './components/Header';
 import { ServicesSection } from './components/ServicesSection';
 import { FaqSection } from './components/FaqSection';
 import { BookingModal } from './components/BookingModal';
-import { BrandMark } from './components/BrandMark';
 import { MapConsentEmbed } from './components/MapConsentEmbed';
 import { ConsentBanner } from './components/ConsentBanner';
 import { CookiePreferencesModal } from './components/CookiePreferencesModal';
@@ -62,21 +43,19 @@ export function App() {
 
       <main id="main-content">
         {/* ================================================================
-            HERO SECTION
+            HERO — Calm Editorial Split (Clinica Merli × Apa Aesthetic)
            ================================================================ */}
         <section className="hero" aria-labelledby="hero-title">
           <div className="container hero__grid">
             <div>
-              <span className="eyebrow">
-                Frosinone · Clinica Odontoiatrica &amp; Medicina Estetica
-              </span>
+              <span className="kicker">Studio Associato · Frosinone</span>
               <h1 id="hero-title" className="heading-hero">
-                Odontoiatria d’eccellenza e <em>armonia del sorriso</em>, senza paura.
+                Odontoiatria clinica, chirurgia minimamente invasiva e medicina estetica.
               </h1>
               <p className="lead">
-                Lo <strong>Studio Associato Arduini e Zuccaro</strong> unisce tecnologia digitale,
-                chirurgia minimamente invasiva, sedazione cosciente e medicina estetica in una
-                clinica moderna di 500 mq a Frosinone, dedicata a tutta la famiglia.
+                Lo <strong>Studio Associato Arduini e Zuccaro</strong> accoglie adulti e bambini in
+                una clinica di 500 mq a Frosinone, unendo rigore diagnostico, protocolli indolori
+                con sedazione cosciente e attenzione autentica alla persona.
               </p>
 
               <div className="hero__actions">
@@ -84,206 +63,113 @@ export function App() {
                   href={CLINIC_INFO.miodottoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--primary btn--lg"
+                  className="btn btn--primary"
                 >
-                  <Calendar size={18} aria-hidden="true" />
                   Prenota su MioDottore
-                  <ArrowUpRight size={16} aria-hidden="true" />
                 </a>
                 <button
                   type="button"
-                  className="btn btn--secondary btn--lg"
+                  className="text-cta"
                   onClick={() => setBookingModalOpen(true)}
                 >
-                  Scegli lo specialista
+                  Scegli lo specialista →
                 </button>
               </div>
 
-              <div className="hero__trust" aria-label="Indicatori di fiducia della clinica">
-                <div className="hero__trust-item">
-                  <span className="hero__trust-value">
-                    <Star size={18} fill="#d97706" color="#d97706" aria-hidden="true" />
+              <div className="hero__facts" aria-label="Dati principali della clinica">
+                <div>
+                  <span className="hero__fact-value">
                     {CLINIC_INFO.miodottoreRating} / 5
                   </span>
-                  <span className="hero__trust-label">
-                    {CLINIC_INFO.miodottoreReviews} recensioni verificate su MioDottore
+                  <span className="hero__fact-label">
+                    {CLINIC_INFO.miodottoreReviews} recensioni su MioDottore
                   </span>
                 </div>
-                <div className="hero__trust-item">
-                  <span className="hero__trust-value">{CLINIC_INFO.surfaceArea}</span>
-                  <span className="hero__trust-label">
-                    Clinica moderna, accessibile e con parcheggio
+                <div>
+                  <span className="hero__fact-value">{CLINIC_INFO.surfaceArea}</span>
+                  <span className="hero__fact-label">
+                    Struttura accessibile con parcheggio
                   </span>
                 </div>
-                <div className="hero__trust-item">
-                  <span className="hero__trust-value">Laser &amp; Sedazione</span>
-                  <span className="hero__trust-label">
-                    Cure indolori per bambini e pazienti ansiosi
+                <div>
+                  <span className="hero__fact-value">Dal 1997</span>
+                  <span className="hero__fact-label">
+                    Esperienza clinica e formazione continua
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="hero__visual">
-              <div className="hero__frame">
+            <figure className="hero__media">
+              <div className="hero__photo">
                 <img
                   src="/images/maps-reception.jpg"
-                  alt="Reception e sala d'accoglienza della Clinica Odontoiatrica Arduini Zuccaro a Frosinone"
+                  alt="Reception e sala accoglienza della Clinica Odontoiatrica Arduini Zuccaro a Frosinone"
                   width={1500}
                   height={1162}
                 />
               </div>
-
-              <div className="hero__badge-card">
-                <div className="hero__badge-meta">
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                    <span
-                      className={`status-pill ${
-                        liveStatus.isOpen ? 'status-pill--open' : 'status-pill--closed'
-                      }`}
-                    >
-                      <span className="status-dot" aria-hidden="true" />
-                      {liveStatus.label}
-                    </span>
-                    <span className="hero__badge-sub">{liveStatus.detail}</span>
-                  </div>
-                  <span className="hero__badge-title">{CLINIC_INFO.fullAddress}</span>
-                </div>
+              <figcaption className="hero__caption">
+                <span>{CLINIC_INFO.fullAddress}</span>
                 <a
                   href={CLINIC_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--secondary btn--sm"
                 >
-                  Indicazioni
-                  <ArrowUpRight size={14} aria-hidden="true" />
+                  Indicazioni stradali ↗
                 </a>
-              </div>
-            </div>
+              </figcaption>
+            </figure>
           </div>
         </section>
 
         {/* ================================================================
-            PILLARS STRIP
+            LO STUDIO & GALLERIA REALE (Warm Alabaster Band)
            ================================================================ */}
-        <section className="metrics-band" aria-label="Punti di forza della clinica">
-          <div className="container metrics-grid">
-            <div className="metric-card">
-              <span className="metric-card__icon" aria-hidden="true">
-                <ShieldCheck size={19} />
-              </span>
-              <div>
-                <h2 className="metric-card__title">Esperienza dal 1997</h2>
-                <p className="metric-card__desc">
-                  Studio associato familiare guidato da tre odontoiatri con formazione d’eccellenza.
-                </p>
-              </div>
-            </div>
-
-            <div className="metric-card">
-              <span className="metric-card__icon" aria-hidden="true">
-                <HeartHandshake size={19} />
-              </span>
-              <div>
-                <h2 className="metric-card__title">Approccio senza dolore</h2>
-                <p className="metric-card__desc">
-                  Sedazione cosciente al protossido d’azoto e laser terapia senza anestesia.
-                </p>
-              </div>
-            </div>
-
-            <div className="metric-card">
-              <span className="metric-card__icon" aria-hidden="true">
-                <Sparkles size={19} />
-              </span>
-              <div>
-                <h2 className="metric-card__title">Odontoiatria &amp; Estetica</h2>
-                <p className="metric-card__desc">
-                  Salute del cavo orale, gnatologia posturale e medicina estetica del volto.
-                </p>
-              </div>
-            </div>
-
-            <div className="metric-card">
-              <span className="metric-card__icon" aria-hidden="true">
-                <Building2 size={19} />
-              </span>
-              <div>
-                <h2 className="metric-card__title">Struttura di 500 mq</h2>
-                <p className="metric-card__desc">
-                  Ambienti luminosi, reparti dedicati e piena accessibilità in sedia a rotelle.
-                </p>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* ================================================================
-            ABOUT / LO STUDIO
-           ================================================================ */}
-        <section id="studio" className="section" aria-labelledby="studio-title">
+        <section id="studio" className="section section--stone" aria-labelledby="studio-title">
           <div className="container">
-            <div className="about-grid">
-              <div className="editorial-photo">
+            <div className="studio-split">
+              <div className="studio-photo">
                 <img
                   src="/images/maps-esterno.jpg"
-                  alt="Ingresso esterno dello Studio Dentistico Arduini Zuccaro in Via Fratelli De Filippo 17 a Frosinone"
+                  alt="Facciata esterna dello Studio Dentistico Arduini Zuccaro in Via Fratelli De Filippo 17 a Frosinone"
                   width={1600}
                   height={900}
                   loading="lazy"
                 />
               </div>
 
-              <div className="about-copy">
-                <span className="eyebrow">Lo Studio Associato</span>
+              <div className="studio-copy">
+                <span className="kicker">Lo Studio</span>
                 <h2 id="studio-title" className="heading-section">
-                  Una clinica di famiglia dove rigore clinico e accoglienza convivono
+                  Una storia di famiglia, una cultura della cura
                 </h2>
                 <p>
-                  Situata a Frosinone in <strong>Via Fratelli De Filippo 17</strong>, la Clinica
-                  Odontoiatrica Arduini Zuccaro si sviluppa su circa <strong>500 mq</strong> dedicati
-                  alla prevenzione, alla chirurgia implantare avanzata, all’ortodonzia per adulti e
-                  bambini e alla medicina estetica.
+                  Situata al piano strada in <strong>Via Fratelli De Filippo 17</strong> a
+                  Frosinone, la Clinica Odontoiatrica Arduini Zuccaro si sviluppa su circa{' '}
+                  <strong>500 mq</strong> progettati per garantire comfort, igiene rigorosa e
+                  reparti dedicati a chirurgia, diagnostica digitale e formazione clinica.
                 </p>
                 <p>
                   Guidata dal <strong>Dr. Luca Arduini</strong>, dalla{' '}
                   <strong>Dott.ssa Daiana Zuccaro</strong> e dalla{' '}
-                  <strong>Dott.ssa Tanya Arduini</strong>, la struttura nasce con una filosofia
-                  precisa: ascoltare ogni paziente con chiarezza, eliminare l’ansia da poltrona grazie
-                  a protocolli moderni e costruire risultati naturali e duraturi nel tempo.
+                  <strong>Dott.ssa Tanya Arduini</strong>, la clinica accompagna ogni paziente con
+                  spiegazioni chiare e protocolli moderni pensati per superare la paura del
+                  dentista.
                 </p>
 
-                <ul className="feature-list">
-                  <li>
-                    <CheckCircle2 size={16} aria-hidden="true" />
-                    <span>Ingresso, parcheggio e bagno accessibili</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 size={16} aria-hidden="true" />
-                    <span>Pedodonzia delicata e sedazione cosciente</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 size={16} aria-hidden="true" />
-                    <span>Implantologia mini-invasiva Magnetic Mallet</span>
-                  </li>
-                  <li>
-                    <CheckCircle2 size={16} aria-hidden="true" />
-                    <span>Pagamenti con carte, bancomat e NFC</span>
-                  </li>
+                <ul className="clinical-checklist">
+                  <li>Ingresso, parcheggio e servizi igienici accessibili in sedia a rotelle</li>
+                  <li>Sedazione cosciente al protossido d’azoto e laser terapia senza anestesia</li>
+                  <li>Implantologia minimamente invasiva e odontoiatria digitale CAD-CAM</li>
+                  <li>Pagamenti con carte di credito, bancomat e mobile contactless NFC</li>
                 </ul>
-
-                <div style={{ marginTop: 12 }}>
-                  <button type="button" className="btn btn--primary" onClick={() => setBookingModalOpen(true)}>
-                    <Calendar size={16} aria-hidden="true" />
-                    Prenota una prima visita
-                  </button>
-                </div>
               </div>
             </div>
 
-            <div className="studio-gallery" aria-label="Galleria fotografica reale della clinica">
-              <figure className="gallery-card">
-                <div className="gallery-card__media">
+            <div className="studio-gallery" aria-label="Ambienti della clinica">
+              <figure className="gallery-item">
+                <div className="gallery-item__media">
                   <img
                     src="/images/maps-attesa.jpg"
                     alt="Sala d'attesa luminosa dello Studio Associato Arduini e Zuccaro"
@@ -292,38 +178,34 @@ export function App() {
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="gallery-card__caption">
-                  <span>Sala d’attesa luminosa</span>
-                </figcaption>
+                <figcaption className="gallery-item__caption">Sala d’attesa</figcaption>
               </figure>
 
-              <figure className="gallery-card">
-                <div className="gallery-card__media">
+              <figure className="gallery-item">
+                <div className="gallery-item__media">
                   <img
                     src="/images/maps-ufficio.jpg"
-                    alt="Sala consulenze e pianificazione dei trattamenti odontoiatrici"
+                    alt="Studio consulenze e pianificazione dei trattamenti"
                     width={1600}
                     height={900}
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="gallery-card__caption">
-                  <span>Studio consulenze</span>
-                </figcaption>
+                <figcaption className="gallery-item__caption">Studio consulenze</figcaption>
               </figure>
 
-              <figure className="gallery-card">
-                <div className="gallery-card__media">
+              <figure className="gallery-item">
+                <div className="gallery-item__media">
                   <img
                     src="/images/fb-formazione.jpg"
-                    alt="Corso di aggiornamento clinico tenuto dal Dr. Luca Arduini nella sala formazione dello studio"
+                    alt="Corso di aggiornamento clinico nella sala formazione dello studio"
                     width={2048}
                     height={1536}
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="gallery-card__caption">
-                  <span>Sala corsi &amp; formazione clinica</span>
+                <figcaption className="gallery-item__caption">
+                  Sala corsi e formazione clinica
                 </figcaption>
               </figure>
             </div>
@@ -331,24 +213,25 @@ export function App() {
         </section>
 
         {/* ================================================================
-            SERVICES & INDICATIVE PRICING
+            TERAPIE E LISTINO ORIENTATIVO
            ================================================================ */}
         <ServicesSection />
 
         {/* ================================================================
-            TECHNOLOGIES & SIGNATURE PROTOCOLS
+            TECNOLOGIE E PROTOCOLLI (Deep Editorial Charcoal Band)
            ================================================================ */}
-        <section id="tecnologie" className="section section--dark" aria-labelledby="tech-title">
-          <div className="container tech-layout">
+        <section id="tecnologie" className="section section--charcoal" aria-labelledby="tech-title">
+          <div className="container tech-split">
             <div className="tech-sticky">
               <div>
-                <span className="eyebrow eyebrow--light">Tecnologie &amp; Protocolli</span>
+                <span className="kicker kicker--light">Tecnologie e Protocolli</span>
                 <h2 id="tech-title" className="heading-section">
-                  Strumentazione d’avanguardia per interventi più rapidi, precisi e gentili
+                  Precisione clinica e massima delicatezza
                 </h2>
                 <p className="lead">
-                  Ogni investimento tecnologico della clinica ha un obiettivo concreto: ridurre
-                  invasività, tempi di recupero e fastidio per il paziente.
+                  Ogni apparecchiatura introdotta in clinica risponde a un criterio concreto:
+                  ridurre l’invasività degli interventi, abbreviare i tempi di guarigione e
+                  rendere serena l’esperienza alla poltrona.
                 </p>
               </div>
 
@@ -367,20 +250,18 @@ export function App() {
                   href={CLINIC_INFO.miodottoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn btn--ghost-light"
+                  className="text-cta text-cta--light"
                 >
-                  Richiedi una valutazione tecnologica su MioDottore
-                  <ArrowUpRight size={16} aria-hidden="true" />
+                  Prenota una valutazione diagnostica su MioDottore ↗
                 </a>
               </div>
             </div>
 
-            <div className="tech-grid">
+            <div className="tech-list">
               {TECHNOLOGIES.map((tech) => (
-                <article key={tech.number} className="tech-card">
-                  <span className="tech-card__num">{tech.number}</span>
-                  <h3 className="tech-card__title">{tech.title}</h3>
-                  <p className="tech-card__desc">{tech.description}</p>
+                <article key={tech.title} className="tech-row">
+                  <h3 className="tech-row__title">{tech.title}</h3>
+                  <p className="tech-row__desc">{tech.description}</p>
                 </article>
               ))}
             </div>
@@ -388,25 +269,25 @@ export function App() {
         </section>
 
         {/* ================================================================
-            TEAM MEDICO
+            ÉQUIPE MEDICA
            ================================================================ */}
         <section id="team" className="section" aria-labelledby="team-title">
           <div className="container">
-            <div className="team-intro-grid">
+            <div className="team-intro">
               <div>
-                <span className="eyebrow">L’Équipe Medica</span>
+                <span className="kicker">L’Équipe Medica</span>
                 <h2 id="team-title" className="heading-section">
-                  Tre specialisti, un unico percorso integrato
+                  Tre specialisti, un percorso clinico coordinato
                 </h2>
                 <p className="lead">
-                  Ogni medico coordina la propria area specialistica in sinergia con il resto dello
-                  studio. Puoi prenotare direttamente sul profilo MioDottore del professionista che
-                  preferisci.
+                  Chirurgia implantare, ortodonzia, pedodonzia, gnatologia posturale e medicina
+                  estetica lavorano in sinergia sotto lo stesso tetto. Puoi prenotare direttamente
+                  sul profilo MioDottore di ciascun medico.
                 </p>
               </div>
 
-              <figure className="team-portrait-card">
-                <div className="team-portrait-card__media">
+              <figure className="team-portrait">
+                <div className="team-portrait__media">
                   <img
                     src="/images/maps-dottori.jpg"
                     alt="Dott.ssa Daiana Zuccaro e Dr. Luca Arduini nello studio di Frosinone"
@@ -415,51 +296,37 @@ export function App() {
                     loading="lazy"
                   />
                 </div>
-                <figcaption className="team-portrait-card__caption">
-                  <span>Dott.ssa Daiana Zuccaro &amp; Dr. Luca Arduini</span>
+                <figcaption className="team-portrait__caption">
+                  Dott.ssa Daiana Zuccaro e Dr. Luca Arduini
                 </figcaption>
               </figure>
             </div>
 
-            <div className="team-grid">
+            <div className="team-columns">
               {DOCTORS.map((doctor) => (
-                <article key={doctor.id} className="doctor-card">
+                <article key={doctor.id} className="doctor-col">
                   <div>
-                    <div className="doctor-card__header">
-                      <span className="doctor-monogram" aria-hidden="true">
-                        {doctor.initials}
-                      </span>
-                      <span className="doctor-rating" aria-label={`Valutazione ${doctor.rating} su 5 basata su ${doctor.reviewCount} recensioni`}>
-                        <Star size={13} fill="#d97706" color="#d97706" aria-hidden="true" />
-                        {doctor.rating}/5 · {doctor.reviewCount} rec.
-                      </span>
-                    </div>
-
-                    <h3 className="doctor-card__name">{doctor.name}</h3>
-                    <p className="doctor-card__role">{doctor.role}</p>
-                    <div className="doctor-card__edu">{doctor.education}</div>
-                    <p className="doctor-card__bio">{doctor.bio}</p>
-
-                    <div className="tag-row" aria-label={`Specializzazioni di ${doctor.name}`}>
-                      {doctor.specialties.map((spec) => (
-                        <span key={spec} className="tag">
-                          {spec}
-                        </span>
-                      ))}
-                    </div>
+                    <h3 className="doctor-col__name">{doctor.name}</h3>
+                    <p className="doctor-col__role">{doctor.role}</p>
+                    <p className="doctor-col__rating">
+                      Valutazione MioDottore: <strong>{doctor.rating} / 5</strong> ({doctor.reviewCount}{' '}
+                      recensioni)
+                    </p>
+                    <p className="doctor-col__edu">{doctor.education}</p>
+                    <p className="doctor-col__bio">{doctor.bio}</p>
+                    <p className="doctor-col__specs">{doctor.specialties.join(' · ')}</p>
                   </div>
 
-                  <a
-                    href={doctor.miodottoreUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="btn btn--primary"
-                    style={{ width: '100%' }}
-                  >
-                    <Calendar size={15} aria-hidden="true" />
-                    Prenota su MioDottore
-                    <ExternalLink size={14} aria-hidden="true" />
-                  </a>
+                  <div>
+                    <a
+                      href={doctor.miodottoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn btn--outline-brand btn--sm"
+                    >
+                      Prenota su MioDottore ↗
+                    </a>
+                  </div>
                 </article>
               ))}
             </div>
@@ -467,45 +334,47 @@ export function App() {
         </section>
 
         {/* ================================================================
-            VERIFIED PATIENT REVIEWS
+            RECENSIONI VERIFICATE (Warm Alabaster Band — Studio Cozzolino inspired)
            ================================================================ */}
-        <section id="recensioni" className="section section--subtle" aria-labelledby="recensioni-title">
+        <section
+          id="recensioni"
+          className="section section--stone"
+          aria-labelledby="recensioni-title"
+        >
           <div className="container">
             <div className="section-header section-header--split">
               <div>
-                <span className="eyebrow">Recensioni Verificate</span>
+                <span className="kicker">Recensioni dei Pazienti</span>
                 <h2 id="recensioni-title" className="heading-section">
-                  La fiducia dei pazienti, raccontata con le loro parole
+                  Le parole di chi si è affidato allo studio
                 </h2>
                 <p className="lead">
-                  Estratti autentici dalle recensioni pubblicate sulla pagina ufficiale MioDottore
-                  della Clinica Odontoiatrica Arduini Zuccaro.
+                  Testimonianze verificate tratte dal profilo ufficiale MioDottore della Clinica
+                  Odontoiatrica Arduini Zuccaro.
                 </p>
               </div>
 
-              <div className="reviews-summary">
+              <div className="reviews-meta-bar">
                 <a
                   href={CLINIC_INFO.miodottoreUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rating-box"
+                  className="reviews-source"
                 >
-                  <span className="rating-box__score">{CLINIC_INFO.miodottoreRating}</span>
-                  <span className="rating-box__meta">
-                    <strong style={{ color: 'var(--color-ink)' }}>MioDottore.it</strong>
-                    <span>{CLINIC_INFO.miodottoreReviews} recensioni</span>
+                  <span className="reviews-source__score">{CLINIC_INFO.miodottoreRating} / 5</span>
+                  <span className="reviews-source__label">
+                    MioDottore · {CLINIC_INFO.miodottoreReviews} recensioni ↗
                   </span>
                 </a>
                 <a
                   href={CLINIC_INFO.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rating-box"
+                  className="reviews-source"
                 >
-                  <span className="rating-box__score">{CLINIC_INFO.googleRating}</span>
-                  <span className="rating-box__meta">
-                    <strong style={{ color: 'var(--color-ink)' }}>Google Maps</strong>
-                    <span>{CLINIC_INFO.googleReviews} recensioni</span>
+                  <span className="reviews-source__score">{CLINIC_INFO.googleRating} / 5</span>
+                  <span className="reviews-source__label">
+                    Google Maps · {CLINIC_INFO.googleReviews} recensioni ↗
                   </span>
                 </a>
               </div>
@@ -515,243 +384,141 @@ export function App() {
               {REVIEWS.map((review) => (
                 <article key={`${review.author}-${review.date}`} className="review-card">
                   <div>
-                    <div className="review-card__stars" aria-label="5 stelle su 5">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} size={15} fill="#d97706" color="#d97706" aria-hidden="true" />
-                      ))}
+                    <div className="review-stars" aria-label="5 stelle su 5">
+                      ★★★★★
                     </div>
-                    <blockquote className="review-card__quote">“{review.quote}”</blockquote>
+                    <blockquote className="review-quote">“{review.quote}”</blockquote>
                   </div>
 
-                  <footer className="review-card__footer">
+                  <footer className="review-footer">
                     <div>
-                      <div className="review-card__author">{review.author}</div>
-                      <div className="review-card__doctor">{review.doctor}</div>
+                      <div className="review-author">{review.author}</div>
+                      <div className="review-doctor">{review.doctor}</div>
                     </div>
-                    <span className="review-card__date">{review.date}</span>
+                    <span className="review-date">{review.date}</span>
                   </footer>
                 </article>
               ))}
-
-              <article
-                className="review-card"
-                style={{
-                  backgroundColor: 'var(--color-ink)',
-                  borderColor: 'var(--color-ink)',
-                  color: 'var(--color-surface)',
-                }}
-              >
-                <div>
-                  <span className="eyebrow eyebrow--light" style={{ marginBottom: 12 }}>
-                    MioDottore Verificato
-                  </span>
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '1.5rem',
-                      margin: '0 0 12px',
-                      lineHeight: 1.25,
-                    }}
-                  >
-                    Leggi tutte le {CLINIC_INFO.miodottoreReviews} recensioni verificate
-                  </h3>
-                  <p style={{ margin: 0, fontSize: '0.9rem', color: 'var(--color-text-on-dark-muted)' }}>
-                    Valutazione media di {CLINIC_INFO.miodottoreRating}/5 su accoglienza,
-                    puntualità, delicatezza clinica e approccio con i bambini.
-                  </p>
-                </div>
-                <a
-                  href={CLINIC_INFO.miodottoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--primary"
-                  style={{ width: '100%' }}
-                >
-                  Vai su MioDottore
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-              </article>
             </div>
           </div>
         </section>
 
         {/* ================================================================
-            FAQ ACCORDION
+            DOMANDE FREQUENTI
            ================================================================ */}
         <FaqSection />
 
         {/* ================================================================
-            CONTACTS, HOURS & MAP
+            CONTATTI, ORARI E SEDE
            ================================================================ */}
-        <section id="contatti" className="section section--subtle" aria-labelledby="contatti-title">
+        <section id="contatti" className="section section--stone" aria-labelledby="contatti-title">
           <div className="container">
             <div className="section-header">
-              <span className="eyebrow">Dove Siamo &amp; Orari</span>
+              <span className="kicker">Sede e Orari</span>
               <h2 id="contatti-title" className="heading-section">
-                Contatti, orari di apertura e prenotazioni
+                Contatti e prenotazioni
               </h2>
               <p className="lead">
-                Si consiglia la prenotazione tramite MioDottore o telefono per garantirti la massima
-                puntualità e un tempo dedicato alla tua visita.
+                Si riceve preferibilmente su appuntamento tramite MioDottore o segreteria telefonica
+                per assicurare puntualità e tempo dedicato a ogni visita.
               </p>
             </div>
 
-            <div className="contact-grid">
-              <div className="contact-panel">
-                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-                  <h3
-                    style={{
-                      fontFamily: 'var(--font-display)',
-                      fontSize: '1.35rem',
-                      margin: 0,
-                      color: 'var(--color-ink)',
-                    }}
-                  >
-                    Recapiti dello Studio
-                  </h3>
-                  <span
-                    className={`status-pill ${
-                      liveStatus.isOpen ? 'status-pill--open' : 'status-pill--closed'
-                    }`}
-                  >
-                    <span className="status-dot" aria-hidden="true" />
-                    {liveStatus.label}
+            <div className="contact-split">
+              <div>
+                <ul className="contact-list">
+                  <li>
+                    <span className="contact-list__label">Indirizzo</span>
+                    <span className="contact-list__value">
+                      <a
+                        href={CLINIC_INFO.googleMapsUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {CLINIC_INFO.fullAddress}
+                      </a>
+                    </span>
+                  </li>
+                  <li>
+                    <span className="contact-list__label">Telefono</span>
+                    <span className="contact-list__value">
+                      <a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phoneDisplay}</a>
+                    </span>
+                  </li>
+                  <li>
+                    <span className="contact-list__label">Cellulare</span>
+                    <span className="contact-list__value">
+                      <a href={CLINIC_INFO.mobileHref}>{CLINIC_INFO.mobileDisplay}</a>
+                    </span>
+                  </li>
+                  <li>
+                    <span className="contact-list__label">Email</span>
+                    <span className="contact-list__value">
+                      <a href={`mailto:${CLINIC_INFO.email}`}>{CLINIC_INFO.email}</a>
+                    </span>
+                  </li>
+                </ul>
+
+                <div className="hours-heading">
+                  <h3>Orari di apertura</h3>
+                  <span className="hours-status">
+                    <span
+                      className={`live-dot ${
+                        liveStatus.isOpen ? 'live-dot--open' : 'live-dot--closed'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {liveStatus.label} · {liveStatus.detail}
                   </span>
                 </div>
 
-                <div className="contact-rows">
-                  <div className="contact-row">
-                    <span className="contact-row__icon" aria-hidden="true">
-                      <MapPin size={18} />
-                    </span>
-                    <div>
-                      <div className="contact-row__label">Indirizzo</div>
-                      <div className="contact-row__value">
-                        <a
-                          href={CLINIC_INFO.googleMapsUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {CLINIC_INFO.fullAddress}
-                        </a>
-                      </div>
-                    </div>
-                  </div>
+                <table className="hours-table" aria-label="Orari di apertura dello studio">
+                  <tbody>
+                    {OPENING_HOURS.map((row) => {
+                      const isToday = row.dayIndex === liveStatus.todayIndex;
+                      return (
+                        <tr key={row.day} className={isToday ? 'is-today' : undefined}>
+                          <th scope="row">
+                            {row.day} {isToday ? '(Oggi)' : ''}
+                          </th>
+                          <td>{row.hours}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
 
-                  <div className="contact-row">
-                    <span className="contact-row__icon" aria-hidden="true">
-                      <Phone size={18} />
-                    </span>
-                    <div>
-                      <div className="contact-row__label">Telefono fisso</div>
-                      <div className="contact-row__value">
-                        <a href={CLINIC_INFO.phoneHref}>{CLINIC_INFO.phoneDisplay}</a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="contact-row">
-                    <span className="contact-row__icon" aria-hidden="true">
-                      <Smartphone size={18} />
-                    </span>
-                    <div>
-                      <div className="contact-row__label">Cellulare segreteria</div>
-                      <div className="contact-row__value">
-                        <a href={CLINIC_INFO.mobileHref}>{CLINIC_INFO.mobileDisplay}</a>
-                      </div>
-                    </div>
-                  </div>
-
-                  <div className="contact-row">
-                    <span className="contact-row__icon" aria-hidden="true">
-                      <Mail size={18} />
-                    </span>
-                    <div>
-                      <div className="contact-row__label">Email</div>
-                      <div className="contact-row__value">
-                        <a href={`mailto:${CLINIC_INFO.email}`}>{CLINIC_INFO.email}</a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ borderTop: '1px solid var(--color-border)', paddingTop: 20 }}>
-                  <div
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      gap: 8,
-                      marginBottom: 12,
-                      fontWeight: 600,
-                      color: 'var(--color-ink)',
-                      fontSize: '0.92rem',
-                    }}
-                  >
-                    <Clock size={16} color="var(--color-primary-accessible)" aria-hidden="true" />
-                    <span>Orari di apertura settimanali</span>
-                  </div>
-
-                  <table className="hours-table" aria-label="Orari di apertura dello studio">
-                    <tbody>
-                      {OPENING_HOURS.map((row) => {
-                        const isToday = row.dayIndex === liveStatus.todayIndex;
-                        return (
-                          <tr key={row.day} className={isToday ? 'is-today' : undefined}>
-                            <th scope="row">
-                              {row.day} {isToday ? '(Oggi)' : ''}
-                            </th>
-                            <td>{row.hours}</td>
-                          </tr>
-                        );
-                      })}
-                    </tbody>
-                  </table>
-                </div>
-
-                <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <div className="contact-actions">
                   <a
                     href={CLINIC_INFO.miodottoreUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="btn btn--primary"
-                    style={{ flex: 1 }}
                   >
-                    <Calendar size={16} aria-hidden="true" />
                     Prenota su MioDottore
                   </a>
-                  <a href={CLINIC_INFO.phoneHref} className="btn btn--secondary">
-                    <Phone size={16} aria-hidden="true" />
-                    Chiama ora
+                  <a href={CLINIC_INFO.phoneHref} className="btn btn--outline">
+                    Chiama {CLINIC_INFO.phoneDisplay}
                   </a>
                 </div>
               </div>
 
-              <div className="map-card">
+              <div className="map-panel">
                 <MapConsentEmbed
                   hasMapsConsent={hasMapsConsent}
                   onAcceptMaps={() => handleSaveConsent(true)}
                   onRevokeMaps={() => handleSaveConsent(false)}
                   onOpenCookiePolicy={() => setLegalTab('cookies')}
                 />
-                <div className="map-card__footer">
-                  <div className="amenities-row" aria-label="Servizi e accessibilità della struttura">
-                    <span className="amenity-chip">
-                      <Accessibility size={14} aria-hidden="true" />
-                      Ingresso, parcheggio e bagno accessibili
-                    </span>
-                    <span className="amenity-chip">
-                      <CreditCard size={14} aria-hidden="true" />
-                      Carte, Bancomat &amp; NFC
-                    </span>
-                  </div>
+                <div className="map-footer">
+                  <span>Accessibile in sedia a rotelle · Parcheggio dedicato · Carte e NFC</span>
                   <a
                     href={CLINIC_INFO.googleMapsUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="btn btn--secondary btn--sm"
+                    className="service-row__book"
                   >
-                    Apri su Google Maps
-                    <ArrowUpRight size={14} aria-hidden="true" />
+                    Google Maps ↗
                   </a>
                 </div>
               </div>
@@ -760,119 +527,84 @@ export function App() {
         </section>
 
         {/* ================================================================
-            FINAL BOOKING CTA BANNER
+            QUIET CLOSING BOOKING BAND
            ================================================================ */}
-        <section className="section" aria-label="Prenota il tuo appuntamento">
-          <div className="container">
-            <div className="cta-banner">
-              <div>
-                <span className="eyebrow eyebrow--light" style={{ marginBottom: 10 }}>
-                  Prenotazione Immediata
-                </span>
-                <h2 className="cta-banner__title">
-                  Prenota la tua visita online in pochi istanti
-                </h2>
-                <p className="cta-banner__sub">
-                  Accedi direttamente al calendario verificato su MioDottore per scegliere la
-                  prestazione o lo specialista più adatto alle tue esigenze.
-                </p>
-              </div>
-              <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap' }}>
-                <a
-                  href={CLINIC_INFO.miodottoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="btn btn--primary btn--lg"
-                >
-                  <Calendar size={18} aria-hidden="true" />
-                  Prenota su MioDottore
-                  <ArrowUpRight size={16} aria-hidden="true" />
-                </a>
-                <a href={CLINIC_INFO.phoneHref} className="btn btn--ghost-light btn--lg">
-                  <Phone size={17} aria-hidden="true" />
-                  {CLINIC_INFO.phoneDisplay}
-                </a>
-              </div>
+        <section className="closing-cta" aria-label="Prenota una visita">
+          <div className="container closing-cta__inner">
+            <div>
+              <span className="kicker">Prenotazione Online</span>
+              <h2 className="heading-section" style={{ marginBottom: 8 }}>
+                Prenota la tua visita su MioDottore
+              </h2>
+              <p className="lead">
+                Scegli la prestazione o il medico direttamente dal calendario verificato dello
+                studio.
+              </p>
+            </div>
+            <div style={{ display: 'flex', gap: 16, flexWrap: 'wrap', alignItems: 'center' }}>
+              <a
+                href={CLINIC_INFO.miodottoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn--primary"
+              >
+                Prenota su MioDottore
+              </a>
+              <button
+                type="button"
+                className="text-cta"
+                onClick={() => setBookingModalOpen(true)}
+              >
+                Scegli lo specialista →
+              </button>
             </div>
           </div>
         </section>
       </main>
 
       {/* ================================================================
-          FOOTER
+          FOOTER — Deep Editorial Charcoal (Apa Aesthetic inspired)
          ================================================================ */}
       <footer className="site-footer">
         <div className="container">
           <div className="footer-grid">
             <div>
-              <a href="#top" className="brand" style={{ marginBottom: 14 }}>
-                <BrandMark />
-                <span className="brand__text">
-                  <span className="brand__kicker">Studio Associato · Frosinone</span>
-                  <span className="brand__name">Arduini &amp; Zuccaro</span>
-                </span>
+              <a href="#top" className="footer-brand">
+                <img
+                  src="/images/fb-logo.jpg"
+                  alt=""
+                  width={44}
+                  height={44}
+                  className="footer-brand__logo"
+                />
+                <span className="footer-brand__name">Arduini Zuccaro</span>
               </a>
-              <p style={{ margin: '0 0 12px', fontSize: '0.875rem', color: 'var(--color-text-muted)', maxWidth: '34ch' }}>
+              <p className="footer-desc">
                 Clinica odontoiatrica multidisciplinare e medicina estetica a Frosinone.
-                Implantologia, ortodonzia, pedodonzia, gnatologia e sedazione cosciente.
               </p>
-              <div className="social-row" aria-label="Canali ufficiali dello studio">
-                <a
-                  href={CLINIC_INFO.instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="Instagram @arduinizuccaro"
-                  title="Instagram"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-                  </svg>
+              <div className="footer-socials" aria-label="Canali ufficiali dello studio">
+                <a href={CLINIC_INFO.instagramUrl} target="_blank" rel="noopener noreferrer">
+                  Instagram
                 </a>
-                <a
-                  href={CLINIC_INFO.facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="Facebook Studio Arduini - Zuccaro"
-                  title="Facebook"
-                >
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                  </svg>
+                <a href={CLINIC_INFO.facebookUrl} target="_blank" rel="noopener noreferrer">
+                  Facebook
                 </a>
-                <a
-                  href={CLINIC_INFO.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="Google Maps Studio Associato Arduini e Zuccaro"
-                  title="Google Maps"
-                >
-                  <MapPin size={17} aria-hidden="true" />
+                <a href={CLINIC_INFO.googleMapsUrl} target="_blank" rel="noopener noreferrer">
+                  Google Maps
                 </a>
-                <a
-                  href={CLINIC_INFO.miodottoreUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="social-link"
-                  aria-label="Prenota su MioDottore"
-                  title="MioDottore"
-                >
-                  <Calendar size={17} aria-hidden="true" />
+                <a href={CLINIC_INFO.miodottoreUrl} target="_blank" rel="noopener noreferrer">
+                  MioDottore
                 </a>
               </div>
             </div>
 
             <div>
-              <h3 className="footer-heading">Esplora</h3>
+              <h3 className="footer-heading">Clinica</h3>
               <ul className="footer-links">
                 <li><a href="#studio">Lo Studio</a></li>
-                <li><a href="#trattamenti">Trattamenti</a></li>
+                <li><a href="#trattamenti">Terapie e Listino</a></li>
                 <li><a href="#tecnologie">Tecnologie</a></li>
-                <li><a href="#team">Il Team Medico</a></li>
+                <li><a href="#team">Équipe Medica</a></li>
                 <li><a href="#recensioni">Recensioni</a></li>
                 <li><a href="#faq">Domande Frequenti</a></li>
               </ul>
@@ -897,15 +629,15 @@ export function App() {
             </div>
 
             <div>
-              <h3 className="footer-heading">Sede &amp; Contatti</h3>
+              <h3 className="footer-heading">Sede e Contatti</h3>
               <ul className="footer-links">
                 <li>{CLINIC_INFO.address}</li>
                 <li>{CLINIC_INFO.cityZip}</li>
                 <li>
-                  <a href={CLINIC_INFO.phoneHref}>Tel: {CLINIC_INFO.phoneDisplay}</a>
+                  <a href={CLINIC_INFO.phoneHref}>Tel. {CLINIC_INFO.phoneDisplay}</a>
                 </li>
                 <li>
-                  <a href={CLINIC_INFO.mobileHref}>Cell: {CLINIC_INFO.mobileDisplay}</a>
+                  <a href={CLINIC_INFO.mobileHref}>Cell. {CLINIC_INFO.mobileDisplay}</a>
                 </li>
                 <li>
                   <a href={`mailto:${CLINIC_INFO.email}`}>{CLINIC_INFO.email}</a>
@@ -920,16 +652,32 @@ export function App() {
               {CLINIC_INFO.vatNumber} · {CLINIC_INFO.fullAddress}.
             </span>
             <nav className="footer-legal-links" aria-label="Documenti legali e privacy">
-              <button type="button" className="footer-legal-btn" onClick={() => setLegalTab('privacy')}>
+              <button
+                type="button"
+                className="footer-legal-btn"
+                onClick={() => setLegalTab('privacy')}
+              >
                 Privacy Policy
               </button>
-              <button type="button" className="footer-legal-btn" onClick={() => setLegalTab('cookies')}>
+              <button
+                type="button"
+                className="footer-legal-btn"
+                onClick={() => setLegalTab('cookies')}
+              >
                 Cookie Policy
               </button>
-              <button type="button" className="footer-legal-btn" onClick={() => setLegalTab('legal')}>
+              <button
+                type="button"
+                className="footer-legal-btn"
+                onClick={() => setLegalTab('legal')}
+              >
                 Note Legali
               </button>
-              <button type="button" className="footer-legal-btn" onClick={() => setCookiePrefsOpen(true)}>
+              <button
+                type="button"
+                className="footer-legal-btn"
+                onClick={() => setCookiePrefsOpen(true)}
+              >
                 Preferenze Cookie
               </button>
             </nav>
