@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { X } from 'lucide-react';
 import { CLINIC_INFO, DOCTORS } from '../data/clinicData';
+import { useModalFocusTrap } from '../utils/useModalFocusTrap';
 
 interface BookingModalProps {
   isOpen: boolean;
@@ -8,23 +9,10 @@ interface BookingModalProps {
 }
 
 export function BookingModal({ isOpen, onClose }: BookingModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!isOpen) return;
-    closeBtnRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, onClose]);
+  useModalFocusTrap(isOpen, dialogRef, closeBtnRef, onClose);
 
   if (!isOpen) return null;
 
@@ -37,6 +25,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
       }}
     >
       <div
+        ref={dialogRef}
         className="modal-dialog"
         role="dialog"
         aria-modal="true"
@@ -101,7 +90,7 @@ export function BookingModal({ isOpen, onClose }: BookingModalProps) {
               <div>
                 <div className="booking-option__title">{doctor.name}</div>
                 <div className="booking-option__sub">
-                  {doctor.role} · {doctor.rating}/5 ({doctor.reviewCount} recensioni)
+                  {doctor.role} · {doctor.rating}/5.0 ({doctor.reviewCount} recensioni)
                 </div>
               </div>
               <span className="booking-option__arrow">Profilo ↗</span>

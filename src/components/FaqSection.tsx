@@ -5,7 +5,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   return (
-    <section id="faq" className="section" aria-labelledby="faq-title">
+    <section id="faq" className="section section--stone" aria-labelledby="faq-title">
       <div className="container faq-split">
         <div className="faq-intro">
           <span className="kicker">Informazioni per i Pazienti</span>

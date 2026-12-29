@@ -1,6 +1,7 @@
-import { useEffect, useRef } from 'react';
+import { useRef } from 'react';
 import { X } from 'lucide-react';
 import { CLINIC_INFO, DOCTORS } from '../data/clinicData';
+import { useModalFocusTrap } from '../utils/useModalFocusTrap';
 
 export type LegalTab = 'privacy' | 'cookies' | 'legal';
 
@@ -19,23 +20,10 @@ export function LegalModal({
   onClose,
   onOpenCookiePreferences,
 }: LegalModalProps) {
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
-  useEffect(() => {
-    if (!activeTab) return;
-    closeBtnRef.current?.focus();
-
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [activeTab, onClose]);
+  useModalFocusTrap(activeTab !== null, dialogRef, closeBtnRef, onClose);
 
   if (!activeTab) return null;
 
@@ -48,6 +36,7 @@ export function LegalModal({
       }}
     >
       <div
+        ref={dialogRef}
         className="modal-dialog modal-dialog--wide"
         role="dialog"
         aria-modal="true"

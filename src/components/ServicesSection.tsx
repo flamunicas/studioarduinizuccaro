@@ -1,15 +1,31 @@
-import { useState } from 'react';
+import { useRef, useState, type KeyboardEvent } from 'react';
 import { CLINIC_INFO, SERVICE_CATEGORIES, SERVICES } from '../data/clinicData';
 
 type CategoryId = (typeof SERVICE_CATEGORIES)[number]['id'];
 
 export function ServicesSection() {
   const [activeCategory, setActiveCategory] = useState<CategoryId>('odontoiatria');
+  const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const visibleServices = SERVICES.filter((service) => service.category === activeCategory);
 
+  const handleTabKeyDown = (event: KeyboardEvent<HTMLButtonElement>, index: number) => {
+    const count = SERVICE_CATEGORIES.length;
+    let nextIndex: number | null = null;
+
+    if (event.key === 'ArrowRight') nextIndex = (index + 1) % count;
+    else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + count) % count;
+    else if (event.key === 'Home') nextIndex = 0;
+    else if (event.key === 'End') nextIndex = count - 1;
+
+    if (nextIndex === null) return;
+    event.preventDefault();
+    setActiveCategory(SERVICE_CATEGORIES[nextIndex].id);
+    tabRefs.current[nextIndex]?.focus();
+  };
+
   return (
-    <section id="trattamenti" className="section" aria-labelledby="trattamenti-title">
+    <section id="trattamenti" className="section section--stone" aria-labelledby="trattamenti-title">
       <div className="container">
         <div className="section-header section-header--split">
           <div>
@@ -33,18 +49,23 @@ export function ServicesSection() {
         </div>
 
         <div className="tabs-nav" role="tablist" aria-label="Categorie di trattamenti">
-          {SERVICE_CATEGORIES.map((category) => {
+          {SERVICE_CATEGORIES.map((category, index) => {
             const isSelected = category.id === activeCategory;
             return (
               <button
                 key={category.id}
+                ref={(el) => {
+                  tabRefs.current[index] = el;
+                }}
                 type="button"
                 role="tab"
                 id={`tab-${category.id}`}
                 aria-selected={isSelected}
                 aria-controls={`panel-${category.id}`}
+                tabIndex={isSelected ? 0 : -1}
                 className="tab-item"
                 onClick={() => setActiveCategory(category.id)}
+                onKeyDown={(e) => handleTabKeyDown(e, index)}
               >
                 {category.label}
               </button>

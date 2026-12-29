@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   CLINIC_INFO,
   DOCTORS,
@@ -8,6 +8,7 @@ import {
 } from './data/clinicData';
 import { getClinicLiveStatus } from './utils/openingStatus';
 import { Header } from './components/Header';
+import { ClinicGallery } from './components/ClinicGallery';
 import { ServicesSection } from './components/ServicesSection';
 import { FaqSection } from './components/FaqSection';
 import { BookingModal } from './components/BookingModal';
@@ -22,7 +23,14 @@ export function App() {
   const [consent, setConsent] = useState<GdprConsentRecord | null>(() => loadConsent());
   const [cookiePrefsOpen, setCookiePrefsOpen] = useState(false);
   const [legalTab, setLegalTab] = useState<LegalTab | null>(null);
-  const liveStatus = useMemo(() => getClinicLiveStatus(), []);
+  const [liveStatus, setLiveStatus] = useState(() => getClinicLiveStatus());
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setLiveStatus(getClinicLiveStatus());
+    }, 60_000);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const hasMapsConsent = Boolean(consent?.maps);
   const showBanner = consent === null && !cookiePrefsOpen && legalTab === null;
@@ -39,7 +47,7 @@ export function App() {
         Salta al contenuto principale
       </a>
 
-      <Header liveStatus={liveStatus} onOpenBooking={() => setBookingModalOpen(true)} />
+      <Header onOpenBooking={() => setBookingModalOpen(true)} />
 
       <main id="main-content">
         {/* ================================================================
@@ -76,10 +84,37 @@ export function App() {
                 </button>
               </div>
 
+              <div className="hero__meta" aria-label="Indirizzo, orari e recapiti">
+                <div className="hero__meta-row">
+                  <span>{CLINIC_INFO.fullAddress}</span>
+                  <a
+                    href={CLINIC_INFO.googleMapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="hero__meta-link"
+                  >
+                    Indicazioni stradali ↗
+                  </a>
+                </div>
+                <div className="hero__meta-row">
+                  <span className="hero__meta-status">
+                    <span
+                      className={`live-dot ${
+                        liveStatus.isOpen ? 'live-dot--open' : 'live-dot--closed'
+                      }`}
+                      aria-hidden="true"
+                    />
+                    {liveStatus.label} · {liveStatus.detail}
+                  </span>
+                  <a href={CLINIC_INFO.phoneHref}>Tel. {CLINIC_INFO.phoneDisplay}</a>
+                  <a href={CLINIC_INFO.mobileHref}>Cell. {CLINIC_INFO.mobileDisplay}</a>
+                </div>
+              </div>
+
               <div className="hero__facts" aria-label="Dati principali della clinica">
                 <div>
                   <span className="hero__fact-value">
-                    {CLINIC_INFO.miodottoreRating} / 5
+                    {CLINIC_INFO.miodottoreRating} / 5.0
                   </span>
                   <span className="hero__fact-label">
                     {CLINIC_INFO.miodottoreReviews} recensioni su MioDottore
@@ -102,45 +137,46 @@ export function App() {
 
             <figure className="hero__media">
               <div className="hero__photo">
-                <img
-                  src="/images/maps-reception.jpg"
-                  alt="Reception e sala accoglienza della Clinica Odontoiatrica Arduini Zuccaro a Frosinone"
-                  width={1500}
-                  height={1162}
-                />
+                <picture>
+                  <source srcSet="/images/maps-reception.webp" type="image/webp" />
+                  <img
+                    src="/images/maps-reception.jpg"
+                    alt="Reception e sala accoglienza della Clinica Odontoiatrica Arduini Zuccaro a Frosinone"
+                    width={1500}
+                    height={1162}
+                    decoding="async"
+                  />
+                </picture>
               </div>
               <figcaption className="hero__caption">
-                <span>{CLINIC_INFO.fullAddress}</span>
-                <a
-                  href={CLINIC_INFO.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Indicazioni stradali ↗
-                </a>
+                <span>Reception e sala accoglienza — {CLINIC_INFO.name}</span>
               </figcaption>
             </figure>
           </div>
         </section>
 
         {/* ================================================================
-            LO STUDIO & GALLERIA REALE (Warm Alabaster Band)
+            LO STUDIO & GALLERIA FULL-SCREEN (Signature Brand Blue Band)
            ================================================================ */}
-        <section id="studio" className="section section--stone" aria-labelledby="studio-title">
+        <section id="studio" className="section section--brand section--studio" aria-labelledby="studio-title">
           <div className="container">
             <div className="studio-split">
               <div className="studio-photo">
-                <img
-                  src="/images/maps-esterno.jpg"
-                  alt="Facciata esterna dello Studio Dentistico Arduini Zuccaro in Via Fratelli De Filippo 17 a Frosinone"
-                  width={1600}
-                  height={900}
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet="/images/maps-esterno.webp" type="image/webp" />
+                  <img
+                    src="/images/maps-esterno.jpg"
+                    alt="Facciata esterna dello Studio Dentistico Arduini Zuccaro in Via Fratelli De Filippo 17 a Frosinone"
+                    width={1600}
+                    height={900}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
 
               <div className="studio-copy">
-                <span className="kicker">Lo Studio</span>
+                <span className="kicker kicker--light">Lo Studio</span>
                 <h2 id="studio-title" className="heading-section">
                   Una storia di famiglia, una cultura della cura
                 </h2>
@@ -166,50 +202,9 @@ export function App() {
                 </ul>
               </div>
             </div>
-
-            <div className="studio-gallery" aria-label="Ambienti della clinica">
-              <figure className="gallery-item">
-                <div className="gallery-item__media">
-                  <img
-                    src="/images/maps-attesa.jpg"
-                    alt="Sala d'attesa luminosa dello Studio Associato Arduini e Zuccaro"
-                    width={1600}
-                    height={1067}
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="gallery-item__caption">Sala d’attesa</figcaption>
-              </figure>
-
-              <figure className="gallery-item">
-                <div className="gallery-item__media">
-                  <img
-                    src="/images/maps-ufficio.jpg"
-                    alt="Studio consulenze e pianificazione dei trattamenti"
-                    width={1600}
-                    height={900}
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="gallery-item__caption">Studio consulenze</figcaption>
-              </figure>
-
-              <figure className="gallery-item">
-                <div className="gallery-item__media">
-                  <img
-                    src="/images/fb-formazione.jpg"
-                    alt="Corso di aggiornamento clinico nella sala formazione dello studio"
-                    width={2048}
-                    height={1536}
-                    loading="lazy"
-                  />
-                </div>
-                <figcaption className="gallery-item__caption">
-                  Sala corsi e formazione clinica
-                </figcaption>
-              </figure>
-            </div>
           </div>
+
+          <ClinicGallery />
         </section>
 
         {/* ================================================================
@@ -236,13 +231,17 @@ export function App() {
               </div>
 
               <div className="tech-photo">
-                <img
-                  src="/images/maps-sala-chirurgica.jpg"
-                  alt="Sala chirurgica odontoiatrica della Clinica Arduini Zuccaro con lampada scialitica, microscopio e monitor diagnostico"
-                  width={1200}
-                  height={1600}
-                  loading="lazy"
-                />
+                <picture>
+                  <source srcSet="/images/maps-sala-chirurgica.webp" type="image/webp" />
+                  <img
+                    src="/images/maps-sala-chirurgica.jpg"
+                    alt="Sala chirurgica odontoiatrica della Clinica Arduini Zuccaro con lampada scialitica, microscopio e monitor diagnostico"
+                    width={1200}
+                    height={1600}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
               </div>
 
               <div>
@@ -288,13 +287,17 @@ export function App() {
 
               <figure className="team-portrait">
                 <div className="team-portrait__media">
-                  <img
-                    src="/images/maps-dottori.jpg"
-                    alt="Dott.ssa Daiana Zuccaro e Dr. Luca Arduini nello studio di Frosinone"
-                    width={1067}
-                    height={1600}
-                    loading="lazy"
-                  />
+                  <picture>
+                    <source srcSet="/images/maps-dottori.webp" type="image/webp" />
+                    <img
+                      src="/images/maps-dottori.jpg"
+                      alt="Dott.ssa Daiana Zuccaro e Dr. Luca Arduini nello studio di Frosinone"
+                      width={1067}
+                      height={1600}
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </picture>
                 </div>
                 <figcaption className="team-portrait__caption">
                   Dott.ssa Daiana Zuccaro e Dr. Luca Arduini
@@ -309,7 +312,7 @@ export function App() {
                     <h3 className="doctor-col__name">{doctor.name}</h3>
                     <p className="doctor-col__role">{doctor.role}</p>
                     <p className="doctor-col__rating">
-                      Valutazione MioDottore: <strong>{doctor.rating} / 5</strong> ({doctor.reviewCount}{' '}
+                      Valutazione MioDottore: <strong>{doctor.rating} / 5.0</strong> ({doctor.reviewCount}{' '}
                       recensioni)
                     </p>
                     <p className="doctor-col__edu">{doctor.education}</p>
@@ -334,17 +337,17 @@ export function App() {
         </section>
 
         {/* ================================================================
-            RECENSIONI VERIFICATE (Warm Alabaster Band — Studio Cozzolino inspired)
+            RECENSIONI VERIFICATE (Signature Brand Blue Band)
            ================================================================ */}
         <section
           id="recensioni"
-          className="section section--stone"
+          className="section section--brand"
           aria-labelledby="recensioni-title"
         >
           <div className="container">
             <div className="section-header section-header--split">
               <div>
-                <span className="kicker">Recensioni dei Pazienti</span>
+                <span className="kicker kicker--light">Recensioni dei Pazienti</span>
                 <h2 id="recensioni-title" className="heading-section">
                   Le parole di chi si è affidato allo studio
                 </h2>
@@ -361,7 +364,7 @@ export function App() {
                   rel="noopener noreferrer"
                   className="reviews-source"
                 >
-                  <span className="reviews-source__score">{CLINIC_INFO.miodottoreRating} / 5</span>
+                  <span className="reviews-source__score">{CLINIC_INFO.miodottoreRating} / 5.0</span>
                   <span className="reviews-source__label">
                     MioDottore · {CLINIC_INFO.miodottoreReviews} recensioni ↗
                   </span>
@@ -372,7 +375,7 @@ export function App() {
                   rel="noopener noreferrer"
                   className="reviews-source"
                 >
-                  <span className="reviews-source__score">{CLINIC_INFO.googleRating} / 5</span>
+                  <span className="reviews-source__score">{CLINIC_INFO.googleRating} / 5.0</span>
                   <span className="reviews-source__label">
                     Google Maps · {CLINIC_INFO.googleReviews} recensioni ↗
                   </span>
@@ -411,7 +414,7 @@ export function App() {
         {/* ================================================================
             CONTATTI, ORARI E SEDE
            ================================================================ */}
-        <section id="contatti" className="section section--stone" aria-labelledby="contatti-title">
+        <section id="contatti" className="section" aria-labelledby="contatti-title">
           <div className="container">
             <div className="section-header">
               <span className="kicker">Sede e Orari</span>
@@ -527,12 +530,12 @@ export function App() {
         </section>
 
         {/* ================================================================
-            QUIET CLOSING BOOKING BAND
+            CLOSING BOOKING BAND (Signature Brand Blue)
            ================================================================ */}
-        <section className="closing-cta" aria-label="Prenota una visita">
+        <section className="closing-cta closing-cta--brand" aria-label="Prenota una visita">
           <div className="container closing-cta__inner">
             <div>
-              <span className="kicker">Prenotazione Online</span>
+              <span className="kicker kicker--light">Prenotazione Online</span>
               <h2 className="heading-section" style={{ marginBottom: 8 }}>
                 Prenota la tua visita su MioDottore
               </h2>
@@ -546,13 +549,13 @@ export function App() {
                 href={CLINIC_INFO.miodottoreUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="btn btn--primary"
+                className="btn btn--on-brand"
               >
                 Prenota su MioDottore
               </a>
               <button
                 type="button"
-                className="text-cta"
+                className="text-cta text-cta--light"
                 onClick={() => setBookingModalOpen(true)}
               >
                 Scegli lo specialista →
@@ -570,13 +573,18 @@ export function App() {
           <div className="footer-grid">
             <div>
               <a href="#top" className="footer-brand">
-                <img
-                  src="/images/fb-logo.jpg"
-                  alt=""
-                  width={44}
-                  height={44}
-                  className="footer-brand__logo"
-                />
+                <picture>
+                  <source srcSet="/images/fb-logo.webp" type="image/webp" />
+                  <img
+                    src="/images/fb-logo.jpg"
+                    alt=""
+                    width={44}
+                    height={44}
+                    className="footer-brand__logo"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </picture>
                 <span className="footer-brand__name">Arduini Zuccaro</span>
               </a>
               <p className="footer-desc">

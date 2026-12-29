@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 import { formatConsentDate, type GdprConsentRecord } from '../utils/consent';
+import { useModalFocusTrap } from '../utils/useModalFocusTrap';
 
 interface CookiePreferencesModalProps {
   isOpen: boolean;
@@ -18,24 +19,16 @@ export function CookiePreferencesModal({
   onOpenCookiePolicy,
 }: CookiePreferencesModalProps) {
   const [mapsEnabled, setMapsEnabled] = useState(Boolean(consent?.maps));
+  const dialogRef = useRef<HTMLDivElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
-    setMapsEnabled(Boolean(consent?.maps));
-    closeBtnRef.current?.focus();
+    if (isOpen) {
+      setMapsEnabled(Boolean(consent?.maps));
+    }
+  }, [isOpen, consent]);
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') onClose();
-    };
-
-    document.body.style.overflow = 'hidden';
-    window.addEventListener('keydown', handleKeyDown);
-    return () => {
-      document.body.style.overflow = '';
-      window.removeEventListener('keydown', handleKeyDown);
-    };
-  }, [isOpen, consent, onClose]);
+  useModalFocusTrap(isOpen, dialogRef, closeBtnRef, onClose);
 
   if (!isOpen) return null;
 
@@ -48,6 +41,7 @@ export function CookiePreferencesModal({
       }}
     >
       <div
+        ref={dialogRef}
         className="modal-dialog"
         role="dialog"
         aria-modal="true"

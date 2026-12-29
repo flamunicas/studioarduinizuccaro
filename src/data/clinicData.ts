@@ -64,9 +64,9 @@ export const CLINIC_INFO = {
     'https://www.google.com/maps/place/Studio+Associato+Arduini+e+Zuccaro/@41.6468889,13.3399601,17z/data=!3m1!4b1!4m6!3m5!1s0x13255a96a0bae849:0x9ba316ddfcf8b057!8m2!3d41.6468889!4d13.342535!16s%2Fg%2F1tcz5k7r',
   facebookUrl: 'https://www.facebook.com/ARDUINIZUCCARO/',
   instagramUrl: 'https://www.instagram.com/arduinizuccaro/',
-  miodottoreRating: '5,0',
+  miodottoreRating: '5.0',
   miodottoreReviews: 241,
-  googleRating: '4,1',
+  googleRating: '4.1',
   googleReviews: 22,
   surfaceArea: '500 mq',
 };
@@ -88,7 +88,7 @@ export const DOCTORS: Doctor[] = [
     name: 'Dr. Luca Arduini',
     role: 'Odontoiatra · Chirurgia & Implantologia',
     education: "Laurea in Medicina e Chirurgia — Università degli Studi dell'Aquila (1997)",
-    rating: '5,0',
+    rating: '5.0',
     reviewCount: 61,
     bio: 'Specializzato in implantologia a carico immediato ("Denti in 3 Ore") e chirurgia ossea minimamente invasiva con tecnologia magnetodinamica Magnetic Mallet, endodonzia, parodontologia e gnatologia.',
     specialties: [
@@ -106,7 +106,7 @@ export const DOCTORS: Doctor[] = [
     name: 'Dott.ssa Daiana Zuccaro',
     role: 'Odontoiatra · Ortodonzia, Pedodonzia & Posturologia',
     education: 'Laurea in Odontoiatria e Protesi Dentaria — Sapienza Università di Roma (2007)',
-    rating: '5,0',
+    rating: '5.0',
     reviewCount: 89,
     bio: 'Dedita all’ortodonzia fissa ed estetica, odontoiatria pediatrica con approccio empatico e sedazione cosciente, parodontologia, gnatologia (ATM e bruxismo) e posturologia integrata con supporto Taopatch.',
     specialties: [
@@ -125,7 +125,7 @@ export const DOCTORS: Doctor[] = [
     role: 'Odontoiatra · Medico Estetico',
     education:
       'Laurea in Odontoiatria e Protesi Dentaria — Università Vita-Salute San Raffaele, Milano (2022)',
-    rating: '5,0',
+    rating: '5.0',
     reviewCount: 93,
     bio: 'Unisce l’odontoiatria estetica moderna alla medicina estetica del volto per un’armonia naturale del sorriso e dei tessuti periorali, con percorsi personalizzati e massima attenzione al comfort del paziente.',
     specialties: [
