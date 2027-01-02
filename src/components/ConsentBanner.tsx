@@ -64,7 +64,7 @@ export function ConsentBanner({
             Personalizza
           </button>
           <button type="button" className="btn btn--primary btn--sm" onClick={onAcceptAll}>
-            Accetta Google Maps
+            Accetta i cookie
           </button>
         </div>
       </div>
