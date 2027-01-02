@@ -422,6 +422,13 @@ export const REVIEWS: ReviewItem[] = [
     doctor: 'Dott.ssa Daiana Zuccaro',
     quote: 'Molto professionali nel lavoro! Con i bambini tra i migliori d’Italia! Complimenti!',
   },
+  {
+    author: 'Ylenia',
+    date: '5 novembre 2026',
+    doctor: 'Dott.ssa Tanya Arduini',
+    quote:
+      'Una professionista eccezionale, che unisce grande competenza, sensibilità e attenzione per il paziente. Apprezzo particolarmente il suo gusto estetico, la delicatezza e la naturalezza che ricerca in ogni trattamento. Una Dottoressa alla quale affidarsi con assoluta fiducia.',
+  },
 ];
 
 export const FAQS: FaqItem[] = [

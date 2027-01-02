@@ -2299,9 +2299,42 @@ button {
   }
 
   .team-columns,
-  .reviews-grid,
   .studio-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .reviews-grid {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    margin-inline: calc(var(--space-8) * -1);
+    padding-inline: var(--space-8);
+    scroll-padding-inline: var(--space-8);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.35) rgba(255, 255, 255, 0.08);
+  }
+
+  .reviews-grid::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  .reviews-grid::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+  }
+
+  .reviews-grid::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+  }
+
+  .reviews-grid .review-card {
+    flex: 0 0 min(78vw, 380px);
+    scroll-snap-align: start;
   }
 
   .footer-grid {
@@ -2389,9 +2422,19 @@ button {
   .hero__facts,
   .studio-gallery,
   .team-columns,
-  .reviews-grid,
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .reviews-grid {
+    margin-inline: calc(var(--space-4) * -1);
+    padding-inline: var(--space-4);
+    scroll-padding-inline: var(--space-4);
+  }
+
+  .reviews-grid .review-card {
+    flex: 0 0 min(84vw, 340px);
+    padding: var(--space-6);
   }
 
   .contact-list li {
